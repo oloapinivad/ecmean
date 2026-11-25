@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 Unreleased is the current development version, which is currently lying in `main` branch.
 
+Added
+- New `--tool CDO` option (`tool="CDO"` in the API) for the performance indices: horizontal interpolation with CDO weights through `smmregrid` (`skipna=True`), as an alternative to the default xESMF. The CDO interpolator uses the same preprocessed grid field, variable selection and method choice as the ESMF one (bilinear, nearest neighbour on unstructured and gaussian reduced grids), including the per-field weights of fields not on the inifiles grid (#182); results with the default ESMF tool are unchanged. Requires CDO >= 2.6.2 and `smmregrid >= 0.2.0` (#124)
+
+Changed
+- Interpolation moved to `libs/interpolators.py` (`ESMFInterpolator`, `CDOInterpolator`, `InterpolatorFactory`, together with `mask_coincident_cells`, `mask_invalid_cells`): `Supporter` exposes `atminterpolator`/`oceinterpolator` instead of `atmfix`/`atmremap`/`ocefix`/`oceremap`, and `Supporter.get_interp()` returns an interpolator instead of a `(fix, remap)` tuple (breaking for code using these `Supporter` attributes) (#124)
+- ruff `target-version` set to `py310`, matching the minimum supported Python: with `py314` the formatter rewrote `except (A, B):` in the PEP 758 form that does not compile on older interpreters (#124)
+
 ## [v0.3.1]
 
 *IMPORTANT*:

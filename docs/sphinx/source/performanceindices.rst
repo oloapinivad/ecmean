@@ -146,7 +146,14 @@ This configuration is designed for comparison with model simulations using histo
 
 .. include:: tables/climatology_EC26-HIST.rst
 
-Properties of the climatology - such as which interpolation method and which CMIP6 models have been used - can be inspected by looking at the ``ecmean/climatology/EC26-HIST/pi_climatology_EC26-HIST.yml`` file.
+The reference PIs are the average over the same 47 CMIP6 models as EC26-CMIP, over 1981-2010, and are built with
+``ecmean/utils/cmip6-clim-evaluate.py -c EC26 -t HIST``. The same three rules as for EC26-CMIP (errors in the published data, incomplete period, outliers
+above the upper whisker of the boxplot of log10(PI)) decide which PIs enter the average, see the EC26-CMIP section below.
+The outlier rule leaves out 18 PIs: ``tas`` of MIROC6, ``pr`` of AWI-ESM-1-1-LR, ``net_sfc`` of ICON-ESM-LR, ``tauu`` of MIROC-ES2L,
+``psl`` and ``tos`` of MIROC6 and MIROC-ES2L, ``va`` of ICON-ESM-LR and GISS-E2-1-G, ``ta`` of CNRM-CM6-1 and CNRM-CM6-1-HR,
+``sos`` of AWI-CM-1-1-MR, FGOALS-f3-L, ICON-ESM-LR, MIROC6 and MIROC-ES2L, and ``siconc`` of FGOALS-g3.
+The reason of each exclusion is stored in the ``excluded`` entry and the models without a valid PI in the ``missing`` entry of the ``cmip6`` block of each variable
+in the ``ecmean/climatology/EC26-HIST/pi_climatology_EC26-HIST.yml`` file.
 
 EC26-CMIP (1985–2014)
 ~~~~~~~~~~~~~~~~~~~~~

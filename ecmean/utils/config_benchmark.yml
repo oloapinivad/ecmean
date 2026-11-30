@@ -1,11 +1,11 @@
 # Choice of model name, determines the chosen interface and is printed in the output table
 # Configuration file for benchmarking, please not change. To be run on Wilma.
-interface: CMIP6_PD
+interface: CMIP6_esgpull
 model:
    name: EC-Earth3
 
 dirs:
-   exp: /archive/paolo/cmip6
+   exp: /archive/paolo/esgpull
    tab: /work/scratch/users/paolo/ecmean_cmip6
    clm: /home/paolo/ECmean4/ecmean/climatology
    fig: /work/users/paolo/figures/ECmean4

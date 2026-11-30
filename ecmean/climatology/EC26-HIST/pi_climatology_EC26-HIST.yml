@@ -10,71 +10,108 @@ tas:
   year2: 2010
   cmip6:
     ALL:
-      Global: 26.966
-      North Midlat: 13.179
-      Tropical: 40.688
-      South Midlat: 23.239
-      NH: 17.083
-      SH: 23.982
-      Equatorial: 47.202
-      North Pole: 8.226
+      Global: 26.702
+      North Midlat: 12.953
+      Tropical: 40.718
+      South Midlat: 19.574
+      NH: 16.896
+      SH: 22.426
+      Equatorial: 47.336
+      North Pole: 7.509
       South Pole: .nan
     DJF:
-      Global: 15.952
-      North Midlat: 6.878
-      Tropical: 24.706
-      South Midlat: 16.863
-      NH: 8.442
-      SH: 17.03
-      Equatorial: 30.119
-      North Pole: 7.738
+      Global: 16.684
+      North Midlat: 7.198
+      Tropical: 26.219
+      South Midlat: 13.417
+      NH: 9.205
+      SH: 15.509
+      Equatorial: 31.66
+      North Pole: 7.2
       South Pole: .nan
     JJA:
-      Global: 26.291
-      North Midlat: 17.57
-      Tropical: 36.414
-      South Midlat: 6.117
-      NH: 22.82
-      SH: 7.057
-      Equatorial: 39.981
-      North Pole: 12.602
+      Global: 22.835
+      North Midlat: 14.353
+      Tropical: 32.401
+      South Midlat: 6.977
+      NH: 18.168
+      SH: 7.812
+      Equatorial: 37.35
+      North Pole: 11.689
       South Pole: .nan
     MAM:
-      Global: 14.581
-      North Midlat: 6.912
-      Tropical: 22.6
-      South Midlat: 7.673
-      NH: 8.631
-      SH: 9.608
-      Equatorial: 27.907
-      North Pole: 4.624
+      Global: 15.289
+      North Midlat: 7.417
+      Tropical: 23.595
+      South Midlat: 7.613
+      NH: 9.035
+      SH: 10.129
+      Equatorial: 29.315
+      North Pole: 5.086
       South Pole: .nan
     SON:
-      Global: 21.798
-      North Midlat: 7.816
-      Tropical: 35.869
-      South Midlat: 16.197
-      NH: 11.314
-      SH: 15.126
-      Equatorial: 44.532
-      North Pole: 4.845
+      Global: 20.866
+      North Midlat: 7.41
+      Tropical: 34.668
+      South Midlat: 12.792
+      NH: 11.11
+      SH: 13.081
+      Equatorial: 42.667
+      North Pole: 5.051
       South Pole: .nan
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
-    - GISS-E2-1-G
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
+    - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - MIROC6
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
-    nmodels: 12
+    - GFDL-CM4
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 46
     year1: 1981
     year2: 2010
+    excluded:
+      MIROC6: 'outlier: global PI 63.9 above the upper whisker (58.6) of the log10
+        boxplot of 47 models'
 pr:
   dataset: MSWEP
   description: v2.80; PAST+NRT
@@ -87,71 +124,108 @@ pr:
   year2: 2010
   cmip6:
     ALL:
-      Global: 7.614
-      North Midlat: 4.744
-      Tropical: 10.856
-      South Midlat: 3.998
-      NH: 6.029
-      SH: 4.474
-      Equatorial: 12.158
-      North Pole: 4.052
-      South Pole: 7.635
+      Global: 9.23
+      North Midlat: 5.438
+      Tropical: 13.548
+      South Midlat: 4.385
+      NH: 6.589
+      SH: 5.048
+      Equatorial: 15.793
+      North Pole: 4.291
+      South Pole: 8.345
     DJF:
-      Global: 6.263
-      North Midlat: 4.065
-      Tropical: 9.279
-      South Midlat: 2.43
-      NH: 3.901
-      SH: 3.722
-      Equatorial: 10.98
-      North Pole: 2.001
-      South Pole: 2.609
+      Global: 7.611
+      North Midlat: 4.406
+      Tropical: 11.953
+      South Midlat: 2.131
+      NH: 4.265
+      SH: 3.474
+      Equatorial: 14.809
+      North Pole: 2.045
+      South Pole: 3.047
     JJA:
-      Global: 8.844
-      North Midlat: 2.513
-      Tropical: 15.685
-      South Midlat: 1.492
-      NH: 4.845
-      SH: 1.825
-      Equatorial: 19.441
-      North Pole: 1.173
-      South Pole: 2.334
+      Global: 12.193
+      North Midlat: 2.893
+      Tropical: 22.144
+      South Midlat: 1.592
+      NH: 5.328
+      SH: 1.935
+      Equatorial: 28.665
+      North Pole: 1.369
+      South Pole: 2.458
     MAM:
-      Global: 5.286
-      North Midlat: 3.44
-      Tropical: 8.118
-      South Midlat: 1.469
-      NH: 4.18
-      SH: 1.704
-      Equatorial: 9.797
-      North Pole: 2.624
-      South Pole: 3.167
+      Global: 7.013
+      North Midlat: 4.177
+      Tropical: 11.142
+      South Midlat: 1.591
+      NH: 4.88
+      SH: 2.027
+      Equatorial: 13.861
+      North Pole: 2.538
+      South Pole: 3.483
     SON:
-      Global: 6.998
-      North Midlat: 1.935
-      Tropical: 12.27
-      South Midlat: 1.517
-      NH: 2.509
-      SH: 2.141
-      Equatorial: 15.988
-      North Pole: 1.677
-      South Pole: 2.721
+      Global: 10.138
+      North Midlat: 2.03
+      Tropical: 18.426
+      South Midlat: 1.669
+      NH: 2.625
+      SH: 2.414
+      Equatorial: 24.793
+      North Pole: 1.745
+      South Pole: 3.016
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
-    - GISS-E2-1-G
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
+    - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
-    nmodels: 12
+    - GFDL-CM4
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 46
     year1: 1981
     year2: 2010
+    excluded:
+      AWI-ESM-1-1-LR: 'outlier: global PI 31.5 above the upper whisker (31.5) of the
+        log10 boxplot of 47 models'
 net_sfc:
   dataset: NOCS
   description: NOCS Surface Flux Dataset v2.0
@@ -164,71 +238,112 @@ net_sfc:
   year2: 2010
   cmip6:
     ALL:
-      Global: 4.626
-      North Midlat: 11.38
-      Tropical: 3.618
-      South Midlat: 2.9
-      NH: 9.206
-      SH: 2.693
-      Equatorial: 3.778
-      North Pole: 15.082
-      South Pole: 10.768
+      Global: 4.859
+      North Midlat: 12.24
+      Tropical: 3.733
+      South Midlat: 3.034
+      NH: 9.863
+      SH: 2.829
+      Equatorial: 3.865
+      North Pole: 15.377
+      South Pole: 11.815
     DJF:
-      Global: 4.32
-      North Midlat: 11.282
-      Tropical: 2.258
-      South Midlat: 4.535
-      NH: 8.425
-      SH: 3.785
-      Equatorial: 2.476
-      North Pole: 38.009
-      South Pole: 20.998
+      Global: 4.439
+      North Midlat: 12.329
+      Tropical: 2.373
+      South Midlat: 4.212
+      NH: 9.17
+      SH: 3.542
+      Equatorial: 2.609
+      North Pole: 38.811
+      South Pole: 18.736
     JJA:
-      Global: 3.534
-      North Midlat: 6.378
-      Tropical: 2.258
-      South Midlat: 4.354
-      NH: 5.704
-      SH: 3.547
-      Equatorial: 2.182
-      North Pole: 10.39
-      South Pole: 24.749
+      Global: 3.789
+      North Midlat: 6.819
+      Tropical: 2.279
+      South Midlat: 4.958
+      NH: 6.049
+      SH: 4.037
+      Equatorial: 2.161
+      North Pole: 11.59
+      South Pole: 28.918
     MAM:
-      Global: 2.524
-      North Midlat: 5.836
-      Tropical: 1.98
-      South Midlat: 1.824
-      NH: 4.668
-      SH: 1.647
-      Equatorial: 2.151
-      North Pole: 6.91
-      South Pole: 5.427
+      Global: 2.67
+      North Midlat: 6.271
+      Tropical: 2.029
+      South Midlat: 2.005
+      NH: 4.974
+      SH: 1.803
+      Equatorial: 2.199
+      North Pole: 7.291
+      South Pole: 6.29
     SON:
-      Global: 3.71
-      North Midlat: 8.926
-      Tropical: 1.749
-      South Midlat: 4.469
-      NH: 6.918
-      SH: 3.599
-      Equatorial: 1.833
-      North Pole: 27.812
-      South Pole: 26.976
+      Global: 3.766
+      North Midlat: 9.094
+      Tropical: 1.832
+      South Midlat: 4.412
+      NH: 7.097
+      SH: 3.576
+      Equatorial: 1.893
+      North Pole: 27.382
+      South Pole: 25.516
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - UKESM1-0-LL
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
-    nmodels: 12
+    - GFDL-CM4
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 41
     year1: 1981
     year2: 2010
+    excluded:
+      CESM2: 'prsn published over land only: the ocean-masked net_sfc is left with
+        coastal cells'
+      CESM2-FV2: 'prsn published over land only: the ocean-masked net_sfc is left
+        with coastal cells'
+      CESM2-WACCM-FV2: 'prsn published over land only: the ocean-masked net_sfc is
+        left with coastal cells'
+      ICON-ESM-LR: 'outlier: global PI 7.6 above the upper whisker (7.0) of the log10
+        boxplot of 42 models'
+    missing:
+    - EC-Earth3-Veg
+    - CESM2-WACCM
 tauu:
   dataset: ORAS5
   description: ECMWF Ocean Reanalysis System 5
@@ -240,73 +355,108 @@ tauu:
   year2: 2010
   cmip6:
     ALL:
-      Global: 9.788
-      North Midlat: 9.566
-      Tropical: 12.619
-      South Midlat: 5.052
-      NH: 8.624
-      SH: 6.344
-      Equatorial: 14.218
-      North Pole: 11.572
-      South Pole: 7.756
+      Global: 10.936
+      North Midlat: 10.063
+      Tropical: 14.027
+      South Midlat: 6.109
+      NH: 9.322
+      SH: 7.027
+      Equatorial: 16.15
+      North Pole: 12.108
+      South Pole: 7.843
     DJF:
-      Global: 7.084
-      North Midlat: 6.026
-      Tropical: 10.207
-      South Midlat: 2.309
-      NH: 5.067
-      SH: 3.74
-      Equatorial: 11.952
-      North Pole: 7.411
-      South Pole: 1.691
+      Global: 8.081
+      North Midlat: 5.888
+      Tropical: 11.87
+      South Midlat: 2.788
+      NH: 5.15
+      SH: 3.531
+      Equatorial: 14.83
+      North Pole: 7.492
+      South Pole: 1.868
     JJA:
-      Global: 6.55
-      North Midlat: 5.077
-      Tropical: 8.753
-      South Midlat: 3.59
-      NH: 6.222
-      SH: 3.544
-      Equatorial: 9.977
-      North Pole: 4.597
-      South Pole: 4.927
+      Global: 7.667
+      North Midlat: 5.425
+      Tropical: 10.575
+      South Midlat: 3.923
+      NH: 6.439
+      SH: 4.017
+      Equatorial: 12.363
+      North Pole: 4.618
+      South Pole: 4.808
     MAM:
-      Global: 5.383
-      North Midlat: 4.553
-      Tropical: 7.897
-      South Midlat: 1.524
-      NH: 4.475
-      SH: 2.133
-      Equatorial: 9.44
-      North Pole: 6.583
-      South Pole: 2.677
+      Global: 6.264
+      North Midlat: 5.192
+      Tropical: 9.168
+      South Midlat: 1.868
+      NH: 4.998
+      SH: 2.419
+      Equatorial: 11.184
+      North Pole: 7.339
+      South Pole: 2.794
     SON:
-      Global: 5.829
-      North Midlat: 3.181
-      Tropical: 8.624
-      South Midlat: 2.501
-      NH: 3.621
-      SH: 3.238
-      Equatorial: 10.024
-      North Pole: 4.687
-      South Pole: 4.359
+      Global: 6.009
+      North Midlat: 3.313
+      Tropical: 8.683
+      South Midlat: 2.913
+      NH: 4.164
+      SH: 3.503
+      Equatorial: 9.877
+      North Pole: 5.029
+      South Pole: 4.616
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
     - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - UKESM1-0-LL
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 14
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 41
     year1: 1981
     year2: 2010
+    excluded:
+      FGOALS-f3-L: wind stress with flipped sign
+      CMCC-CM2-HR4: wind stress with flipped sign
+      CMCC-CM2-SR5: wind stress with flipped sign
+      CMCC-ESM2: wind stress with flipped sign
+      EC-Earth3-Veg: only 16 of the 30 years available
+      MIROC-ES2L: 'outlier: global PI 93.1 above the upper whisker (45.0) of the log10
+        boxplot of 42 models'
 tauv:
   dataset: ORAS5
   description: ECMWF Ocean Reanalysis System 5
@@ -318,71 +468,107 @@ tauv:
   year2: 2010
   cmip6:
     ALL:
-      Global: 7.472
-      North Midlat: 6.33
-      Tropical: 8.937
-      South Midlat: 5.583
-      NH: 5.983
-      SH: 5.256
-      Equatorial: 10.8
-      North Pole: 11.344
-      South Pole: 13.465
+      Global: 8.563
+      North Midlat: 7.105
+      Tropical: 10.969
+      South Midlat: 5.237
+      NH: 6.705
+      SH: 5.144
+      Equatorial: 13.416
+      North Pole: 11.256
+      South Pole: 11.361
     DJF:
-      Global: 5.88
-      North Midlat: 4.977
-      Tropical: 8.438
-      South Midlat: 1.984
-      NH: 4.28
-      SH: 1.963
-      Equatorial: 11.095
-      North Pole: 10.095
-      South Pole: 1.997
+      Global: 6.844
+      North Midlat: 5.631
+      Tropical: 10.142
+      South Midlat: 1.852
+      NH: 5.151
+      SH: 1.927
+      Equatorial: 13.189
+      North Pole: 10.313
+      South Pole: 2.11
     JJA:
-      Global: 5.821
-      North Midlat: 6.324
-      Tropical: 7.274
-      South Midlat: 3.048
-      NH: 6.901
-      SH: 2.784
-      Equatorial: 8.37
-      North Pole: 3.641
-      South Pole: 8.768
+      Global: 7.047
+      North Midlat: 9.531
+      Tropical: 8.709
+      South Midlat: 2.838
+      NH: 9.741
+      SH: 2.698
+      Equatorial: 9.972
+      North Pole: 3.726
+      South Pole: 7.173
     MAM:
-      Global: 4.339
-      North Midlat: 4.355
-      Tropical: 5.764
-      South Midlat: 1.874
-      NH: 3.917
-      SH: 1.867
-      Equatorial: 7.248
-      North Pole: 8.532
-      South Pole: 5.894
+      Global: 5.212
+      North Midlat: 4.827
+      Tropical: 7.382
+      South Midlat: 1.698
+      NH: 4.38
+      SH: 1.794
+      Equatorial: 9.4
+      North Pole: 8.452
+      South Pole: 4.853
     SON:
-      Global: 4.128
-      North Midlat: 2.593
-      Tropical: 5.713
-      South Midlat: 2.254
-      NH: 2.78
-      SH: 2.263
-      Equatorial: 6.991
-      North Pole: 4.88
-      South Pole: 5.378
+      Global: 4.494
+      North Midlat: 2.84
+      Tropical: 6.398
+      South Midlat: 2.142
+      NH: 3.183
+      SH: 2.261
+      Equatorial: 7.727
+      North Pole: 4.479
+      South Pole: 4.568
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
     - CNRM-CM6-1
-    - SAM0-UNICON
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
+    - ACCESS-CM2
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 12
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 42
     year1: 1981
     year2: 2010
+    excluded:
+      FGOALS-f3-L: wind stress with flipped sign
+      CMCC-CM2-HR4: wind stress with flipped sign
+      CMCC-CM2-SR5: wind stress with flipped sign
+      CMCC-ESM2: wind stress with flipped sign
+      EC-Earth3-Veg: only 16 of the 30 years available
 psl:
   dataset: ERA5
   description: ECMWF ERA5 reanalysis
@@ -394,71 +580,109 @@ psl:
   year2: 2010
   cmip6:
     ALL:
-      Global: 11.764
-      North Midlat: 5.682
-      Tropical: 18.009
-      South Midlat: 5.358
-      NH: 7.309
-      SH: 8.166
-      Equatorial: 19.511
-      North Pole: 1.971
-      South Pole: 8.411
+      Global: 8.12
+      North Midlat: 5.817
+      Tropical: 10.742
+      South Midlat: 5.179
+      NH: 6.792
+      SH: 6.498
+      Equatorial: 10.958
+      North Pole: 2.159
+      South Pole: 10.214
     DJF:
-      Global: 4.515
-      North Midlat: 1.827
-      Tropical: 7.18
-      South Midlat: 1.874
-      NH: 2.283
-      SH: 3.367
-      Equatorial: 7.767
-      North Pole: 0.76
-      South Pole: 1.474
+      Global: 3.313
+      North Midlat: 1.869
+      Tropical: 4.771
+      South Midlat: 1.842
+      NH: 2.24
+      SH: 2.686
+      Equatorial: 4.949
+      North Pole: 0.713
+      South Pole: 2.06
     JJA:
-      Global: 7.504
-      North Midlat: 6.198
-      Tropical: 10.9
-      South Midlat: 2.017
-      NH: 7.614
-      SH: 2.701
-      Equatorial: 12.019
-      North Pole: 1.605
-      South Pole: 2.752
+      Global: 5.728
+      North Midlat: 6.506
+      Tropical: 7.224
+      South Midlat: 1.957
+      NH: 7.251
+      SH: 2.283
+      Equatorial: 7.576
+      North Pole: 1.563
+      South Pole: 3.174
     MAM:
-      Global: 6.188
-      North Midlat: 2.129
-      Tropical: 10.241
-      South Midlat: 2.14
-      NH: 3.18
-      SH: 3.498
-      Equatorial: 11.667
-      North Pole: 0.872
-      South Pole: 3.534
+      Global: 4.199
+      North Midlat: 2.299
+      Tropical: 6.257
+      South Midlat: 1.982
+      NH: 3.069
+      SH: 2.701
+      Equatorial: 6.725
+      North Pole: 1.121
+      South Pole: 3.886
     SON:
-      Global: 7.096
-      North Midlat: 2.962
-      Tropical: 11.719
-      South Midlat: 1.984
-      NH: 4.414
-      SH: 3.197
-      Equatorial: 13.425
-      North Pole: 1.201
-      South Pole: 2.734
+      Global: 4.787
+      North Midlat: 3.052
+      Tropical: 7.059
+      South Midlat: 1.98
+      NH: 4.013
+      SH: 2.649
+      Equatorial: 7.589
+      North Pole: 1.272
+      South Pole: 3.247
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
-    - GISS-E2-1-G
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
+    - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - MIROC6
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
-    nmodels: 12
+    - GFDL-CM4
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 45
     year1: 1981
     year2: 2010
+    excluded:
+      MIROC6: 'outlier: global PI 52.4 above the upper whisker (41.2) of the log10
+        boxplot of 47 models'
+      MIROC-ES2L: 'outlier: global PI 66.4 above the upper whisker (41.2) of the log10
+        boxplot of 47 models'
 ua:
   dataset: ERA5
   description: ECMWF ERA5 reanalysis
@@ -470,71 +694,107 @@ ua:
   year2: 2010
   cmip6:
     ALL:
-      Global: 5.849
-      North Midlat: 4.229
-      Tropical: 6.531
-      South Midlat: 6.106
-      NH: 4.267
-      SH: 5.694
-      Equatorial: 7.521
-      North Pole: 1.641
-      South Pole: 9.035
+      Global: 6.851
+      North Midlat: 5.39
+      Tropical: 7.414
+      South Midlat: 7.185
+      NH: 5.456
+      SH: 6.56
+      Equatorial: 8.471
+      North Pole: 1.551
+      South Pole: 10.577
     DJF:
-      Global: 2.503
-      North Midlat: 1.193
-      Tropical: 3.382
-      South Midlat: 2.053
-      NH: 1.134
-      SH: 2.18
-      Equatorial: 4.129
-      North Pole: 0.515
-      South Pole: 2.332
+      Global: 3.002
+      North Midlat: 1.597
+      Tropical: 3.745
+      South Midlat: 2.921
+      NH: 1.568
+      SH: 2.971
+      Equatorial: 4.412
+      North Pole: 0.433
+      South Pole: 2.871
     JJA:
-      Global: 4.928
-      North Midlat: 3.924
-      Tropical: 6.591
-      South Midlat: 2.605
-      NH: 5.012
-      SH: 3.055
-      Equatorial: 6.649
-      North Pole: 1.509
-      South Pole: 2.616
+      Global: 5.557
+      North Midlat: 4.979
+      Tropical: 7.188
+      South Midlat: 2.874
+      NH: 5.902
+      SH: 2.944
+      Equatorial: 7.739
+      North Pole: 1.917
+      South Pole: 3.172
     MAM:
-      Global: 3.202
-      North Midlat: 2.148
-      Tropical: 3.789
-      South Midlat: 3.082
-      NH: 2.257
-      SH: 3.058
-      Equatorial: 4.249
-      North Pole: 0.997
-      South Pole: 3.482
+      Global: 3.954
+      North Midlat: 2.55
+      Tropical: 4.675
+      South Midlat: 3.914
+      NH: 2.629
+      SH: 3.967
+      Equatorial: 5.215
+      North Pole: 0.956
+      South Pole: 4.349
     SON:
-      Global: 3.55
-      North Midlat: 2.461
-      Tropical: 4.471
-      South Midlat: 2.798
-      NH: 3.222
-      SH: 2.548
-      Equatorial: 4.83
-      North Pole: 0.815
-      South Pole: 2.959
+      Global: 4.031
+      North Midlat: 2.943
+      Tropical: 5.056
+      South Midlat: 3.069
+      NH: 3.849
+      SH: 2.747
+      Equatorial: 5.442
+      North Pole: 0.899
+      South Pole: 3.326
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
-    - SAM0-UNICON
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
+    - ACCESS-CM2
+    - E3SM-1-0
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 12
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 46
     year1: 1981
     year2: 2010
+    excluded:
+      E3SM-1-1: undeclared fill value 9.97e36 below the ground
 va:
   dataset: ERA5
   description: ECMWF ERA5 reanalysis
@@ -546,72 +806,109 @@ va:
   year2: 2010
   cmip6:
     ALL:
-      Global: 17.048
-      North Midlat: 17.28
-      Tropical: 6.26
-      South Midlat: 38.391
-      NH: 14.863
-      SH: 30.828
-      Equatorial: 5.894
-      North Pole: 42.632
-      South Pole: 104.862
+      Global: 12.193
+      North Midlat: 8.081
+      Tropical: 6.91
+      South Midlat: 26.87
+      NH: 8.042
+      SH: 22.031
+      Equatorial: 6.722
+      North Pole: 6.766
+      South Pole: 57.273
     DJF:
-      Global: 7.554
-      North Midlat: 8.505
-      Tropical: 3.93
-      South Midlat: 13.85
-      NH: 6.936
-      SH: 11.499
-      Equatorial: 4.353
-      North Pole: 21.923
-      South Pole: 32.735
+      Global: 5.722
+      North Midlat: 3.867
+      Tropical: 4.46
+      South Midlat: 10.103
+      NH: 3.469
+      SH: 8.747
+      Equatorial: 4.981
+      North Pole: 3.401
+      South Pole: 16.053
     JJA:
-      Global: 7.625
-      North Midlat: 5.14
-      Tropical: 6.719
-      South Midlat: 11.923
-      NH: 5.278
-      SH: 9.93
-      Equatorial: 7.665
-      North Pole: 3.387
-      South Pole: 28.178
+      Global: 6.8
+      North Midlat: 4.932
+      Tropical: 6.592
+      South Midlat: 9.084
+      NH: 5.166
+      SH: 7.651
+      Equatorial: 7.553
+      North Pole: 2.085
+      South Pole: 15.66
     MAM:
-      Global: 9.101
-      North Midlat: 5.558
-      Tropical: 4.026
-      South Midlat: 22.795
-      NH: 5.01
-      SH: 18.169
-      Equatorial: 4.312
-      North Pole: 12.031
-      South Pole: 66.775
+      Global: 6.217
+      North Midlat: 3.023
+      Tropical: 4.706
+      South Midlat: 12.435
+      NH: 3.185
+      SH: 10.261
+      Equatorial: 5.244
+      North Pole: 1.871
+      South Pole: 25.684
     SON:
-      Global: 6.449
-      North Midlat: 7.235
-      Tropical: 3.746
-      South Midlat: 11.069
-      NH: 6.351
-      SH: 9.187
-      Equatorial: 3.91
-      North Pole: 14.803
-      South Pole: 26.54
+      Global: 5.429
+      North Midlat: 4.223
+      Tropical: 4.196
+      South Midlat: 9.102
+      NH: 4.153
+      SH: 7.699
+      Equatorial: 4.473
+      North Pole: 2.429
+      South Pole: 17.802
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
-    - GISS-E2-1-G
-    - SAM0-UNICON
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
+    - ACCESS-CM2
+    - E3SM-1-0
+    - E3SM-1-1-ECA
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 13
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 43
     year1: 1981
     year2: 2010
+    excluded:
+      E3SM-1-1: undeclared fill value 9.97e36 below the ground
+      EC-Earth3-Veg: only 11 of the 30 years available
+      ICON-ESM-LR: 'outlier: global PI 52.5 above the upper whisker (35.6) of the
+        log10 boxplot of 45 models'
+      GISS-E2-1-G: 'outlier: global PI 74.9 above the upper whisker (35.6) of the
+        log10 boxplot of 45 models'
 ta:
   dataset: ERA5
   description: ECMWF ERA5 reanalysis
@@ -623,74 +920,109 @@ ta:
   year2: 2010
   cmip6:
     ALL:
-      Global: 32.439
-      North Midlat: 33.496
-      Tropical: 25.259
-      South Midlat: 45.743
-      NH: 33.642
-      SH: 42.983
-      Equatorial: 21.139
-      North Pole: 18.76
-      South Pole: 47.844
+      Global: 27.201
+      North Midlat: 26.06
+      Tropical: 20.275
+      South Midlat: 42.192
+      NH: 26.18
+      SH: 38.146
+      Equatorial: 17.654
+      North Pole: 15.926
+      South Pole: 48.886
     DJF:
-      Global: 13.902
-      North Midlat: 12.729
-      Tropical: 12.718
-      South Midlat: 17.443
-      NH: 13.542
-      SH: 17.682
-      Equatorial: 10.612
-      North Pole: 6.292
-      South Pole: 19.477
+      Global: 12.482
+      North Midlat: 11.236
+      Tropical: 10.765
+      South Midlat: 17.162
+      NH: 11.749
+      SH: 16.579
+      Equatorial: 9.246
+      North Pole: 5.969
+      South Pole: 21.262
     JJA:
-      Global: 24.689
-      North Midlat: 28.572
-      Tropical: 23.985
-      South Midlat: 22.212
-      NH: 31.363
-      SH: 23.455
-      Equatorial: 19.455
-      North Pole: 21.684
-      South Pole: 17.161
+      Global: 20.006
+      North Midlat: 21.729
+      Tropical: 18.762
+      South Midlat: 20.772
+      NH: 23.807
+      SH: 20.753
+      Equatorial: 15.631
+      North Pole: 18.07
+      South Pole: 18.721
     MAM:
-      Global: 19.072
-      North Midlat: 20.552
-      Tropical: 14.952
-      South Midlat: 25.831
-      NH: 21.567
-      SH: 23.31
-      Equatorial: 12.595
-      North Pole: 10.045
-      South Pole: 29.207
+      Global: 16.353
+      North Midlat: 15.636
+      Tropical: 12.144
+      South Midlat: 25.488
+      NH: 16.404
+      SH: 22.369
+      Equatorial: 10.517
+      North Pole: 8.568
+      South Pole: 30.715
     SON:
-      Global: 21.058
-      North Midlat: 17.557
-      Tropical: 22.444
-      South Midlat: 21.786
-      NH: 18.624
-      SH: 22.58
-      Equatorial: 21.935
-      North Pole: 18.726
-      South Pole: 20.783
+      Global: 17.428
+      North Midlat: 15.136
+      Tropical: 17.661
+      South Midlat: 19.255
+      NH: 15.931
+      SH: 18.88
+      Equatorial: 17.472
+      North Pole: 17.239
+      South Pole: 20.237
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
-    - CNRM-CM6-1
-    - GISS-E2-1-G
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - UKESM1-0-LL
+    - E3SM-1-0
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 15
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 43
     year1: 1981
     year2: 2010
+    excluded:
+      E3SM-1-1: undeclared fill value 9.97e36 below the ground
+      E3SM-1-1-ECA: values close to zero below the ground
+      CNRM-CM6-1: 'outlier: global PI 129.1 above the upper whisker (104.3) of the
+        log10 boxplot of 45 models'
+      CNRM-CM6-1-HR: 'outlier: global PI 157.0 above the upper whisker (104.3) of
+        the log10 boxplot of 45 models'
 hus:
   dataset: ERA5
   description: ECMWF ERA5 reanalysis
@@ -702,73 +1034,108 @@ hus:
   year2: 2010
   cmip6:
     ALL:
-      Global: 32.823
-      North Midlat: 31.2
-      Tropical: 18.121
-      South Midlat: 63.849
-      NH: 29.911
-      SH: 54.238
-      Equatorial: 15.024
-      North Pole: 30.815
-      South Pole: 116.739
+      Global: 37.652
+      North Midlat: 32.446
+      Tropical: 24.562
+      South Midlat: 69.039
+      NH: 32.015
+      SH: 61.851
+      Equatorial: 19.797
+      North Pole: 27.802
+      South Pole: 113.007
     DJF:
-      Global: 19.935
-      North Midlat: 25.378
-      Tropical: 10.526
-      South Midlat: 33.309
-      NH: 22.336
-      SH: 29.048
-      Equatorial: 8.86
-      North Pole: 22.513
-      South Pole: 55.965
+      Global: 23.591
+      North Midlat: 27.699
+      Tropical: 13.841
+      South Midlat: 38.985
+      NH: 24.504
+      SH: 36.021
+      Equatorial: 10.758
+      North Pole: 22.061
+      South Pole: 56.407
     JJA:
-      Global: 20.462
-      North Midlat: 22.472
-      Tropical: 15.104
-      South Midlat: 29.169
-      NH: 22.053
-      SH: 25.984
-      Equatorial: 13.621
-      North Pole: 22.566
-      South Pole: 35.998
+      Global: 21.676
+      North Midlat: 21.721
+      Tropical: 17.724
+      South Midlat: 29.533
+      NH: 21.81
+      SH: 27.081
+      Equatorial: 16.347
+      North Pole: 19.874
+      South Pole: 32.202
     MAM:
-      Global: 21.275
-      North Midlat: 23.854
-      Tropical: 13.431
-      South Midlat: 34.384
-      NH: 23.689
-      SH: 29.679
-      Equatorial: 10.869
-      North Pole: 25.47
-      South Pole: 46.481
+      Global: 23.824
+      North Midlat: 24.822
+      Tropical: 16.304
+      South Midlat: 37.864
+      NH: 24.585
+      SH: 34.376
+      Equatorial: 12.941
+      North Pole: 23.516
+      South Pole: 44.648
     SON:
-      Global: 19.666
-      North Midlat: 20.803
-      Tropical: 14.1
-      South Midlat: 29.661
-      NH: 19.783
-      SH: 26.064
-      Equatorial: 13.4
-      North Pole: 22.39
-      South Pole: 40.158
+      Global: 22.434
+      North Midlat: 23.468
+      Tropical: 17.81
+      South Midlat: 30.646
+      NH: 23.206
+      SH: 27.613
+      Equatorial: 16.708
+      North Pole: 21.642
+      South Pole: 36.77
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-CSM2-MR
+    - BCC-ESM1
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - UKESM1-0-LL
+    - E3SM-1-0
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - INM-CM4-8
+    - INM-CM5-0
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 14
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 43
     year1: 1981
     year2: 2010
+    excluded:
+      EC-Earth3-Veg: only 14 of the 30 years available
+      GISS-E2-1-G: undeclared fill value -1e27
+    missing:
+    - E3SM-1-1
+    - E3SM-1-1-ECA
 tos:
   dataset: ESA-CCI-L4
   description: ESA SST CCI OSTIA L4 v3.0.1
@@ -781,73 +1148,110 @@ tos:
   year2: 2010
   cmip6:
     ALL:
-      Global: 20.172
-      North Midlat: 9.988
-      Tropical: 6.406
-      South Midlat: 48.991
-      NH: 9.679
-      SH: 40.002
-      Equatorial: 5.493
-      North Pole: 14.062
-      South Pole: 158.498
+      Global: 19.297
+      North Midlat: 14.385
+      Tropical: 7.969
+      South Midlat: 41.146
+      NH: 12.82
+      SH: 34.247
+      Equatorial: 7.279
+      North Pole: 28.731
+      South Pole: 109.656
     DJF:
-      Global: 14.874
-      North Midlat: 18.571
-      Tropical: 4.22
-      South Midlat: 30.839
-      NH: 14.942
-      SH: 24.762
-      Equatorial: 4.096
-      North Pole: 48.926
-      South Pole: 122.585
+      Global: 15.884
+      North Midlat: 22.304
+      Tropical: 5.325
+      South Midlat: 30.273
+      NH: 17.533
+      SH: 24.493
+      Equatorial: 5.491
+      North Pole: 61.623
+      South Pole: 111.33
     JJA:
-      Global: 33.651
-      North Midlat: 7.506
-      Tropical: 4.84
-      South Midlat: 96.2
-      NH: 7.172
-      SH: 76.127
-      Equatorial: 4.483
-      North Pole: 11.312
-      South Pole: 423.568
+      Global: 16.43
+      North Midlat: 15.017
+      Tropical: 5.611
+      South Midlat: 35.45
+      NH: 12.568
+      SH: 28.853
+      Equatorial: 5.409
+      North Pole: 40.813
+      South Pole: 110.386
     MAM:
-      Global: 15.256
-      North Midlat: 12.305
-      Tropical: 3.974
-      South Midlat: 35.893
-      NH: 10.51
-      SH: 28.778
-      Equatorial: 3.648
-      North Pole: 25.214
-      South Pole: 145.207
+      Global: 14.169
+      North Midlat: 13.993
+      Tropical: 5.144
+      South Midlat: 29.511
+      NH: 11.611
+      SH: 24.085
+      Equatorial: 5.038
+      North Pole: 29.012
+      South Pole: 104.409
     SON:
-      Global: 60.867
-      North Midlat: 8.638
-      Tropical: 4.962
-      South Midlat: 182.948
-      NH: 7.735
-      SH: 143.983
-      Equatorial: 4.56
-      North Pole: 20.124
-      South Pole: 825.676
+      Global: 23.761
+      North Midlat: 18.19
+      Tropical: 6.047
+      South Midlat: 56.7
+      NH: 14.878
+      SH: 45.637
+      Equatorial: 5.727
+      North Pole: 56.353
+      South Pole: 198.908
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - AWI-CM-1-1-MR
+    - BCC-CSM2-MR
+    - FGOALS-f3-L
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - IPSL-CM6A-LR
     - UKESM1-0-LL
-    - MIROC6
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 14
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 37
     year1: 1981
     year2: 2010
+    excluded:
+      MIROC6: 'outlier: global PI 106.0 above the upper whisker (89.6) of the log10
+        boxplot of 39 models'
+      MIROC-ES2L: 'outlier: global PI 146.3 above the upper whisker (89.6) of the
+        log10 boxplot of 39 models'
+    missing:
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-ESM1
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - INM-CM4-8
+    - INM-CM5-0
 sos:
   dataset: ORAS5
   description: ECMWF Ocean Reanalysis System 5
@@ -859,73 +1263,113 @@ sos:
   year2: 2010
   cmip6:
     ALL:
-      Global: 65.96
-      North Midlat: 242.557
-      Tropical: 26.151
-      South Midlat: 37.941
-      NH: 186.956
-      SH: 35.589
-      Equatorial: 21.044
-      North Pole: 168.737
-      South Pole: 15.474
+      Global: 51.094
+      North Midlat: 160.499
+      Tropical: 22.761
+      South Midlat: 41.253
+      NH: 121.073
+      SH: 39.037
+      Equatorial: 19.903
+      North Pole: 90.703
+      South Pole: 15.714
     DJF:
-      Global: 50.099
-      North Midlat: 192.114
-      Tropical: 17.847
-      South Midlat: 27.994
-      NH: 147.215
-      SH: 26.312
-      Equatorial: 13.44
-      North Pole: 138.626
-      South Pole: 8.061
+      Global: 38.637
+      North Midlat: 128.577
+      Tropical: 15.558
+      South Midlat: 30.168
+      NH: 96.881
+      SH: 28.572
+      Equatorial: 12.699
+      North Pole: 82.127
+      South Pole: 7.889
     JJA:
-      Global: 47.859
-      North Midlat: 170.313
-      Tropical: 18.458
-      South Midlat: 31.519
-      NH: 129.36
-      SH: 29.865
-      Equatorial: 15.01
-      North Pole: 118.728
-      South Pole: 19.254
+      Global: 37.789
+      North Midlat: 109.353
+      Tropical: 17.524
+      South Midlat: 34.322
+      NH: 82.814
+      SH: 32.781
+      Equatorial: 14.785
+      North Pole: 67.887
+      South Pole: 20.775
     MAM:
-      Global: 47.0
-      North Midlat: 175.925
-      Tropical: 18.537
-      South Midlat: 25.602
-      NH: 136.763
-      SH: 23.947
-      Equatorial: 14.273
-      North Pole: 137.374
-      South Pole: 10.841
+      Global: 35.377
+      North Midlat: 115.511
+      Tropical: 15.078
+      South Midlat: 27.33
+      NH: 87.842
+      SH: 25.799
+      Equatorial: 12.533
+      North Pole: 78.848
+      South Pole: 10.642
     SON:
-      Global: 48.936
-      North Midlat: 169.453
-      Tropical: 18.676
-      South Midlat: 35.102
-      NH: 128.445
-      SH: 33.093
-      Equatorial: 15.044
-      North Pole: 115.987
-      South Pole: 26.7
+      Global: 39.839
+      North Midlat: 111.993
+      Tropical: 17.896
+      South Midlat: 38.98
+      NH: 84.064
+      SH: 36.954
+      Equatorial: 15.102
+      North Pole: 65.638
+      South Pole: 29.77
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - BCC-CSM2-MR
     - FGOALS-g3
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - IPSL-CM6A-LR
     - UKESM1-0-LL
-    - MIROC6
     - MPI-ESM1-2-HR
-    - AWI-CM-1-1-MR
+    - MPI-ESM1-2-LR
+    - GISS-E2-1-G
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
+    - NorESM2-LM
     - NorESM2-MM
     - GFDL-CM4
-    nmodels: 14
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 32
     year1: 1981
     year2: 2010
+    excluded:
+      AWI-CM-1-1-MR: 'outlier: global PI 155.8 above the upper whisker (102.4) of
+        the log10 boxplot of 37 models'
+      FGOALS-f3-L: 'outlier: global PI 153.7 above the upper whisker (102.4) of the
+        log10 boxplot of 37 models'
+      MIROC6: 'outlier: global PI 124.9 above the upper whisker (102.4) of the log10
+        boxplot of 37 models'
+      MIROC-ES2L: 'outlier: global PI 135.8 above the upper whisker (102.4) of the
+        log10 boxplot of 37 models'
+      ICON-ESM-LR: 'outlier: global PI 134.7 above the upper whisker (102.4) of the
+        log10 boxplot of 37 models'
+    missing:
+    - TaiESM1
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-ESM1
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - INM-CM4-8
+    - INM-CM5-0
+    - MRI-ESM2-0
 siconc:
   dataset: ESA-CCI-L4
   description: ESA SST CCI OSTIA L4 v3.0.1
@@ -938,67 +1382,106 @@ siconc:
   year2: 2010
   cmip6:
     ALL:
-      Global: 27.161
-      North Midlat: 140.784
+      Global: 28.102
+      North Midlat: 149.643
       Tropical: .nan
-      South Midlat: 10.906
-      NH: 100.158
-      SH: 8.489
+      South Midlat: 11.351
+      NH: 105.45
+      SH: 8.833
       Equatorial: .nan
-      North Pole: 311.138
-      South Pole: 34.778
+      North Pole: 419.327
+      South Pole: 37.14
     DJF:
-      Global: 89.823
-      North Midlat: 421.775
+      Global: 97.479
+      North Midlat: 518.485
       Tropical: .nan
-      South Midlat: 60.215
-      NH: 300.059
-      SH: 46.856
+      South Midlat: 40.282
+      NH: 365.048
+      SH: 31.344
       Equatorial: .nan
-      North Pole: 949.871
-      South Pole: 257.169
+      North Pole: 1362.11
+      South Pole: 169.245
     JJA:
-      Global: 18.622
-      North Midlat: 63.07
+      Global: 18.698
+      North Midlat: 58.383
       Tropical: .nan
-      South Midlat: 25.813
-      NH: 44.839
-      SH: 20.104
+      South Midlat: 29.538
+      NH: 41.151
+      SH: 22.993
       Equatorial: .nan
-      North Pole: 211.268
-      South Pole: 116.855
+      North Pole: 228.881
+      South Pole: 124.979
     MAM:
-      Global: 160.635
-      North Midlat: 937.475
+      Global: 149.733
+      North Midlat: 890.468
       Tropical: .nan
-      South Midlat: 6.606
-      NH: 667.057
-      SH: 5.141
+      South Midlat: 7.983
+      NH: 628.622
+      SH: 6.212
       Equatorial: .nan
-      North Pole: 1584.036
-      South Pole: 32.404
+      North Pole: 1923.844
+      South Pole: 38.452
     SON:
-      Global: 25.095
-      North Midlat: 52.341
+      Global: 24.603
+      North Midlat: 56.904
       Tropical: .nan
-      South Midlat: 52.944
-      NH: 37.249
-      SH: 41.212
+      South Midlat: 50.404
+      NH: 39.847
+      SH: 39.225
       Equatorial: .nan
-      North Pole: 203.238
-      South Pole: 138.597
+      North Pole: 291.337
+      South Pole: 135.96
     models:
-    - EC-Earth3
-    - IPSL-CM6A-LR
+    - TaiESM1
+    - BCC-CSM2-MR
+    - FGOALS-f3-L
     - CanESM5
-    - CESM2
+    - CanESM5-CanOE
+    - CMCC-CM2-HR4
+    - CMCC-CM2-SR5
+    - CMCC-ESM2
     - CNRM-CM6-1
+    - CNRM-CM6-1-HR
+    - CNRM-ESM2-1
+    - ACCESS-ESM1-5
     - ACCESS-CM2
-    - SAM0-UNICON
-    - UKESM1-0-LL
+    - EC-Earth3
+    - EC-Earth3-AerChem
+    - EC-Earth3-Veg
+    - EC-Earth3-Veg-LR
+    - MPI-ESM-1-2-HAM
+    - IPSL-CM6A-LR
     - MIROC6
+    - MIROC-ES2L
+    - UKESM1-0-LL
+    - ICON-ESM-LR
     - MPI-ESM1-2-HR
+    - MPI-ESM1-2-LR
+    - MRI-ESM2-0
+    - CESM2
+    - CESM2-FV2
+    - CESM2-WACCM
+    - CESM2-WACCM-FV2
+    - NorCPM1
     - GFDL-CM4
-    nmodels: 11
+    - GFDL-ESM4
+    - SAM0-UNICON
+    nmodels: 34
     year1: 1981
     year2: 2010
+    excluded:
+      FGOALS-g3: 'outlier: global PI 649.4 above the upper whisker (602.5) of the
+        log10 boxplot of 35 models'
+    missing:
+    - AWI-CM-1-1-MR
+    - AWI-ESM-1-1-LR
+    - AWI-ESM-1-REcoM
+    - BCC-ESM1
+    - E3SM-1-0
+    - E3SM-1-1
+    - E3SM-1-1-ECA
+    - INM-CM4-8
+    - INM-CM5-0
+    - GISS-E2-1-G
+    - NorESM2-LM
+    - NorESM2-MM

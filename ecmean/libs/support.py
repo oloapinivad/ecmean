@@ -212,7 +212,9 @@ class Supporter:
         Fields needing a fixer (OIFS reduced gaussian grid) always use the default interpolators.
         Weights are never computed from invalid coordinates (fill values, see valid_coords): a field with the
         same horizontal shape as the inifiles grid falls back to the default interpolators (e.g. HadGEM3-GC31-HH
-        siconc, whose longitudes are mostly -1e30 on the ORCA12 grid of tos), any other field raises.
+        siconc, whose longitudes are mostly -1e30 on the ORCA12 grid of tos). An ocean field of another shape on a
+        curvilinear grid whose data are missing on all the invalid cells gets new weights with those cells masked
+        (see mask_invalid_cells, e.g. CICE siconc on NorESM2, with 1e30 coordinates on land); any other field raises.
 
         Args:
             xfield (xarray.DataArray): Field to be interpolated, with lon and lat coordinates.
@@ -222,7 +224,8 @@ class Supporter:
             tuple: The fix (None if not needed) and remap objects.
 
         Raises:
-            ValueError: If the field coordinates are invalid and its shape differs from the inifiles grid.
+            ValueError: If the field coordinates are invalid, its shape differs from the inifiles grid and its
+                invalid cells cannot be masked (atmospheric or regular grid, no valid cell, data on invalid cells).
         """
         fix = getattr(self, f"{domain}fix")
         remap = getattr(self, f"{domain}remap")
@@ -236,7 +239,13 @@ class Supporter:
                     "%s has invalid lon/lat coordinates: using the %s inifiles interpolation weights", xfield.name, domain
                 )
                 return fix, remap
-            raise ValueError(f"{xfield.name} has invalid lon/lat coordinates and is not on the {domain} inifiles grid")
+            # the invalid cells can be masked only if the file marks them as missing in the data too: data on
+            # them means undeclared fill values (e.g. 1e30 on land in CMCC-CM2-VHR4 siconc, also on cells with
+            # valid coordinates), which would give garbage PIs. Checking it computes the time means once more.
+            lon, lat = xfield["lon"], xfield["lat"]
+            valid = valid_lon(lon) & valid_lat(lat)
+            if domain != "oce" or lon.dims != lat.dims or not bool(valid.any()) or bool(xfield.where(~valid).notnull().any()):
+                raise ValueError(f"{xfield.name} has invalid lon/lat coordinates and is not on the {domain} inifiles grid")
 
         loggy.warning("%s is not on the %s inifiles grid: computing new interpolation weights", xfield.name, domain)
         grid = xfield.to_dataset(name="grid")
@@ -306,8 +315,8 @@ class Supporter:
 
         gridtype = identify_grid(xfield)
 
-        # placeholder cells are masked, target cells without valid source are NaN instead of zero
-        grid = mask_coincident_cells(xfield[[xname]])
+        # placeholder and invalid cells are masked, target cells without valid source are NaN instead of zero
+        grid = mask_coincident_cells(mask_invalid_cells(xfield[[xname]]))
 
         # Use the nearest neighbor method for unstructured grids and for grids with placeholder cells,
         # for which ESMF bilinear weights still take hours (tested on the 0.1 degree POP grid of CESM)
@@ -363,13 +372,43 @@ def valid_coords(xfield):
     Returns:
         bool: True if all coordinates are finite, with |lat| <= 90 and lon within [-360, 720].
     """
-    lon, lat = xfield["lon"].values, xfield["lat"].values
-    return bool(
-        np.isfinite(lon).all()
-        and np.isfinite(lat).all()
-        and (np.abs(lat) <= 90).all()
-        and ((lon >= -360) & (lon <= 720)).all()
-    )
+    return bool(valid_lon(xfield["lon"].values).all() and valid_lat(xfield["lat"].values).all())
+
+
+def valid_lon(lon):
+    """Elementwise check of longitudes: finite and within [-360, 720] (see valid_coords)."""
+    return np.isfinite(lon) & (lon >= -360) & (lon <= 720)
+
+
+def valid_lat(lat):
+    """Elementwise check of latitudes: finite and within [-90, 90] (see valid_coords)."""
+    return np.isfinite(lat) & (np.abs(lat) <= 90)
+
+
+def mask_invalid_cells(grid):
+    """Mask the cells of a grid whose coordinates are not physically valid, for xESMF.
+
+    Some sea-ice files carry fill values in the coordinates of the cells where the model has no data (e.g. 1e30
+    on the land cells of the CICE grid of NorESM2). ESMF needs finite coordinates, so those cells are moved to a
+    placeholder location (lon = lat = 0) and masked: they never enter the weights, whatever their data.
+    Grids with lon and lat on different dimensions (regular grids) cannot be masked cell by cell and are
+    returned unchanged.
+
+    Args:
+        grid (xarray.Dataset): Grid with lon and lat coordinates.
+
+    Returns:
+        xarray.Dataset: The grid with a mask variable (1 valid, 0 invalid), honoured by xESMF, if needed.
+    """
+    lon, lat = grid["lon"], grid["lat"]
+    if lon.dims != lat.dims:
+        return grid
+    valid = valid_lon(lon) & valid_lat(lat)
+    if bool(valid.all()):
+        return grid
+    loggy.warning("%d cells have invalid lon/lat coordinates: masked", int((~valid).sum()))
+    grid = grid.assign_coords(lon=lon.where(valid, 0.0), lat=lat.where(valid, 0.0))
+    return grid.assign(mask=(lon.dims, valid.values))
 
 
 def mask_coincident_cells(grid):
@@ -380,9 +419,10 @@ def mask_coincident_cells(grid):
     of coincident points make the ESMF weights generation pathologically slow (hours instead of seconds) and
     would be used as data at that location. The folds and halos of tripolar grids duplicate a location a few
     times only (less than MAX_COINCIDENT_CELLS) and are left untouched. Regular grids are returned unchanged.
+    Cells already masked (e.g. by mask_invalid_cells) are not counted and stay masked.
 
     Args:
-        grid (xarray.Dataset): Grid with lon and lat coordinates.
+        grid (xarray.Dataset): Grid with lon and lat coordinates, and optionally a mask variable.
 
     Returns:
         xarray.Dataset: The grid with a mask variable (1 valid, 0 placeholder), honoured by xESMF, if needed.
@@ -390,15 +430,17 @@ def mask_coincident_cells(grid):
     lon, lat = grid["lon"], grid["lat"]
     if lon.dims != lat.dims:
         return grid
-    _, inverse, counts = np.unique(lon.values.ravel() + 1j * lat.values.ravel(), return_inverse=True, return_counts=True)
-    coincident = (counts[inverse.ravel()] > MAX_COINCIDENT_CELLS).reshape(lon.shape)
+    keep = grid["mask"].values.astype(bool) if "mask" in grid else np.ones(lon.shape, dtype=bool)
+    _, inverse, counts = np.unique((lon.values + 1j * lat.values)[keep], return_inverse=True, return_counts=True)
+    coincident = np.zeros(lon.shape, dtype=bool)
+    coincident[keep] = counts[inverse.ravel()] > MAX_COINCIDENT_CELLS
     if coincident.any():
         loggy.warning(
             "%d cells share their coordinates with more than %d other cells: masked as placeholders",
             coincident.sum(),
             MAX_COINCIDENT_CELLS,
         )
-        grid = grid.assign(mask=(lon.dims, ~coincident))
+        grid = grid.assign(mask=(lon.dims, keep & ~coincident))
     return grid
 
 

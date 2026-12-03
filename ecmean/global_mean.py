@@ -274,6 +274,7 @@ class GlobalMean:
         storefig=True,
         returnfig=False,
         addnan=None,
+        font=None,
     ):
         """
         Generate the heatmap for global mean.
@@ -286,6 +287,8 @@ class GlobalMean:
             returnfig (bool): If True, return the figure object. Default is False.
             addnan (bool): If True, add variables without reference values to the plot.
                 If None, use the value set at initialization. Default is None.
+            font (str or list): Font family of all the texts of the figure, or list of families in order of
+                preference. If None, use the matplotlib default font. Default is None.
         """
         if addnan is None:
             addnan = self.diag.addnan
@@ -312,6 +315,7 @@ class GlobalMean:
             addnan=addnan,
             title=self.title,
             reference=self.diag.reference,
+            font=font,
         )
         if self.diag.ftable:
             self.loggy.info("Line file is: %s", self.diag.linefile)

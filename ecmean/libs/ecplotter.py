@@ -3,11 +3,13 @@
 import logging
 import re
 import textwrap
+from contextlib import nullcontext
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
+from matplotlib import font_manager
 from matplotlib.colors import ListedColormap, TwoSlopeNorm  # , LogNorm
 
 from ecmean.libs.climatology import DEFAULT_CLIMATOLOGY, DEFAULT_REFERENCE, SUPPORTED_CLIMATOLOGY, SUPPORTED_REFERENCE
@@ -76,6 +78,32 @@ class ECPlotter:
             f"{diagnostic.replace('_', ' ').upper()} {self.modelname} {self.expname} {self.year1} {self.year2}"
         )
 
+    @staticmethod
+    def _font_context(font):
+        """Context manager that sets the font family of every text of the figures created inside it.
+
+        The font is set through ``rc_context``, so the global matplotlib configuration is left untouched.
+        Sizes, weights and styles set by the plotting functions are not affected.
+
+        Args:
+            font (str or list, optional): Font family name, or list of names in order of preference
+                (generic families such as "serif" or "monospace" are accepted). None keeps the matplotlib default.
+
+        Returns:
+            A context manager.
+
+        Raises:
+            ValueError: If none of the requested fonts is available (matplotlib would otherwise silently
+                fall back to its default font).
+        """
+        if font is None:
+            return nullcontext()
+        try:
+            font_manager.findfont(font_manager.FontProperties(family=font), fallback_to_default=False)
+        except ValueError as err:
+            raise ValueError(f"Font {font!r} not found by matplotlib, check the installed fonts.") from err
+        return plt.rc_context({"font.family": font})
+
     def _save_and_close(self, fig, filemap):
         """Helper function to save and close the figure."""
         loggy.info("Saving heatmap to %s", filemap)
@@ -93,6 +121,7 @@ class ECPlotter:
         addnan=False,
         title=None,
         reference=DEFAULT_REFERENCE,
+        font=None,
     ):
         """
         Prepare data for plotting performance indices or global mean.
@@ -107,6 +136,8 @@ class ECPlotter:
             addnan (bool, optional): Whether to add NaN values in the final plots. Defaults to False, only for global mean.
             title (str, optional): Title of the plot, overrides default title. Defaults to None.
             reference (str, optional): Name of the GM reference (e.g., "EC26-CMIP"). Defaults to "EC26-CMIP", only for global mean.
+            font (str or list, optional): Font family of all the texts of the figure, or list of families in order
+                of preference. Defaults to None, the matplotlib default font. A font not available raises a ValueError.
 
         Returns:
             fig: The generated matplotlib figure object, if requested.
@@ -126,30 +157,32 @@ class ECPlotter:
             base = load_yaml(base)
         if self.diagnostic == "performance_indices":
             data2plot, cmip6, longnames = self.prepare_clim_dictionaries_pi(data, base, variables)
-            fig = self.heatmap_comparison_pi(
-                data_dict=data2plot,
-                cmip6_dict=cmip6,
-                longnames=longnames,
-                filemap=filename,
-                storefig=storefig,
-                title=title,
-                climatology=climatology,
-            )
+            with self._font_context(font):
+                fig = self.heatmap_comparison_pi(
+                    data_dict=data2plot,
+                    cmip6_dict=cmip6,
+                    longnames=longnames,
+                    filemap=filename,
+                    storefig=storefig,
+                    title=title,
+                    climatology=climatology,
+                )
         elif self.diagnostic == "global_mean":
             obsmean, obsstd, data2plot, units_list = self.prepare_clim_dictionaries_gm(
                 data, base, variables, self.seasons, self.regions
             )
-            fig = self.heatmap_comparison_gm(
-                data_dict=data2plot,
-                mean_dict=obsmean,
-                std_dict=obsstd,
-                units_list=units_list,
-                storefig=storefig,
-                filemap=filename,
-                addnan=addnan,
-                title=title,
-                reference=reference,
-            )
+            with self._font_context(font):
+                fig = self.heatmap_comparison_gm(
+                    data_dict=data2plot,
+                    mean_dict=obsmean,
+                    std_dict=obsstd,
+                    units_list=units_list,
+                    storefig=storefig,
+                    filemap=filename,
+                    addnan=addnan,
+                    title=title,
+                    reference=reference,
+                )
         else:
             loggy.error("Invalid diagnostic type %s. Choose 'performance_indices' or 'global_mean'.", self.diagnostic)
             raise ValueError(f"Invalid diagnostic type {self.diagnostic}. Choose 'performance_indices' or 'global_mean'.")

@@ -124,6 +124,8 @@ An example of the output for a single year of the EC-Earth3 historical simulatio
 
    An example for a single year of the EC-Earth3 historical r1i1p1f1 simulation. Values smaller than one imply better results than CMIP6 ensemble average.
 
+The font of the figure can be changed from Python with the ``font`` argument of the ``plot()`` method (e.g. ``pi.plot(font="DejaVu Serif")``), which accepts a font family name or a list of names in order of preference. A font that is not installed raises an error.
+
 Climatologies available
 ^^^^^^^^^^^^^^^^^^^^^^^
 

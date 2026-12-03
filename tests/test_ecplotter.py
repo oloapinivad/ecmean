@@ -1,10 +1,13 @@
 """Tests for ECPlotter class"""
 
+import io
 import subprocess
 import sys
 from pathlib import Path
 
+import matplotlib
 import pytest
+from matplotlib.text import Text
 
 from ecmean.libs.ecplotter import ECPlotter, unit_to_latex
 from ecmean.libs.files import load_yaml
@@ -119,6 +122,80 @@ def test_heatmap_plot_yaml_paths():
     # one row per variable, plus the Total PI row
     assert labels[0] == labels[1]
     assert len(labels[0]) == len(variables) + 1
+
+
+def _font_plotter(diagnostic):
+    """Small plotter and data, with the arguments of heatmap_plot, for the font tests."""
+    plotter = ECPlotter(
+        diagnostic=diagnostic,
+        modelname="EC-Earth4",
+        expname="amip",
+        year1=1990,
+        year2=1991,
+        regions=["Global"],
+        seasons=["ALL"],
+    )
+    return plotter
+
+
+def test_heatmap_plot_font_pi():
+    """font sets the family of every text, also when the figure is drawn after heatmap_plot returned (AQUA flow)"""
+    datafile = "tests/table/PI_EC26-CMIP_cpld_1990_1990.ref"
+    basefile = Path("ecmean/climatology/EC26-CMIP/pi_climatology_EC26-CMIP.yml")
+    variables = list(load_yaml(datafile))
+    plotter = ECPlotter(
+        diagnostic="performance_indices",
+        modelname="EC-Earth4",
+        expname="cpld",
+        year1=1990,
+        year2=1990,
+        regions=["Global", "North Midlat", "Tropical", "South Midlat"],
+        seasons=["ALL", "JJA"],
+    )
+    default_family = list(matplotlib.rcParams["font.family"])
+
+    fig = plotter.heatmap_plot(data=datafile, base=basefile, variables=variables, storefig=False, font="DejaVu Serif")
+    # saved outside the font context, as AQUA does with the returned figure: lazily created texts must keep the font
+    fig.savefig(io.BytesIO(), format="png", bbox_inches="tight")
+
+    texts = [t for t in fig.findobj(Text) if t.get_text()]
+    assert texts
+    assert {t.get_fontname() for t in texts} == {"DejaVu Serif"}
+    # the global matplotlib configuration is left untouched
+    assert list(matplotlib.rcParams["font.family"]) == default_family
+
+
+def test_heatmap_plot_font_gm():
+    """font works for global mean heatmaps too"""
+    plotter = _font_plotter("global_mean")
+    longname = "Test Variable [units]"
+    fig = plotter.heatmap_comparison_gm(
+        data_dict={longname: {"ALL": {"Global": 1.0}}},
+        mean_dict={longname: {"ALL": {"Global": 1.0}}},
+        std_dict={longname: {"ALL": {"Global": 0.1}}},
+        units_list=["W/m2"],
+        storefig=False,
+    )
+    # without font the default family is kept
+    assert {t.get_fontname() for t in fig.findobj(Text) if t.get_text()} == {"DejaVu Sans"}
+
+    with ECPlotter._font_context("DejaVu Serif"):
+        fig = plotter.heatmap_comparison_gm(
+            data_dict={longname: {"ALL": {"Global": 1.0}}},
+            mean_dict={longname: {"ALL": {"Global": 1.0}}},
+            std_dict={longname: {"ALL": {"Global": 0.1}}},
+            units_list=["W/m2"],
+            storefig=False,
+        )
+    fig.savefig(io.BytesIO(), format="png")
+    assert {t.get_fontname() for t in fig.findobj(Text) if t.get_text()} == {"DejaVu Serif"}
+
+
+def test_heatmap_plot_font_missing():
+    """A font that is not installed raises instead of silently falling back to the default one"""
+    plotter = _font_plotter("performance_indices")
+    with pytest.raises(ValueError, match="not found"):
+        plotter.heatmap_plot(data={}, base={}, variables=[], storefig=False, font="NoSuchFont-ecmean")
 
 
 @pytest.mark.parametrize(

@@ -119,6 +119,8 @@ This is available only for the datasets for which we have access to a gridded da
    An example for a single year of the EC-Earth3 historical r1i1p1f1 simulation. Colors indicate the model bias as standard deviation of the interannual variability from observations.
    Blue implies negative bias, red positive bias. In each of the tiles the larger number shows the model value, while the smaller one is the reference value.
 
+The font of the figure can be changed from Python with the ``font`` argument of the ``plot()`` method (e.g. ``gm.plot(font="DejaVu Serif")``), which accepts a font family name or a list of names in order of preference. A font that is not installed raises an error.
+
 Finally, a txt table including the comparison with some predefined dataset, for the global mean yearly averages.
 
 References available

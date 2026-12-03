@@ -252,6 +252,7 @@ class PerformanceIndices:
         figformat="pdf",
         storefig=True,
         returnfig=False,
+        font=None,
     ):
         """
         Generate the heatmap for performance indices.
@@ -262,6 +263,8 @@ class PerformanceIndices:
             figformat (str): Format of the output file. Default is 'pdf'.
             storefig (bool): If True, store the figure in the specified file. Default is True.
             returnfig (bool): If True, return the figure object. Default is False.
+            font (str or list): Font family of all the texts of the figure, or list of families in order of
+                preference. If None, use the matplotlib default font. Default is None.
         """
         plotter = ECPlotter(
             diagnostic=diagname,
@@ -285,6 +288,7 @@ class PerformanceIndices:
             filename=mapfile,
             storefig=storefig,
             title=self.title,
+            font=font,
         )
 
         self.toc("Plotting")

@@ -25,6 +25,9 @@ Fixed
 - Importing ecmean no longer switches matplotlib to the `Agg` backend (figures were not shown in notebooks); only the `global_mean` and `performance_indices` CLIs set it (#174)
 - GM references EC26-CMIP/HIST/PDAY: `clt` dataset label is now `CERES EBAF` (was `EBAF_v4.2.1`), as for the other CERES variables; values unchanged (#176)
 
+Added
+- `font` option in `ECPlotter.heatmap_plot()`, `GlobalMean.plot()` and `PerformanceIndices.plot()` to set the font family of the heatmaps (a name or a list in order of preference). It is applied through `rc_context`, so the global matplotlib configuration is untouched, and a font that is not installed raises a `ValueError` instead of silently falling back to the default one (#188)
+
 Changed
 - GM references EC26-CMIP/HIST/PDAY: `rsns` and `rlns` now come from CERES-EBAF 4.2.1 (`sfc_net_sw_all_mon`, `sfc_net_lw_all_mon`) instead of Wild (2020), adding regional/seasonal values, `std` and the reference period. `hfss`, `hfls`, `net_sfc`, `net_sfc_nosn` stay on Wild (2020); `gm_reference_EC23.yml` is unchanged (#172)
 

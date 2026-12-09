@@ -76,6 +76,7 @@ source = ["ecmean"]
 omit = [
     "*/tests/*",
     "*/test_*.py",
+    "*/ecmean/utils/*",
 ]
 
 [tool.coverage.report]

@@ -1,6 +1,6 @@
 """ecmean module"""
 
-__version__ = '0.3.0'
+__version__ = '0.3.1'
 
 # functions to be accessible everywhere
 from ecmean.libs.diagnostic import Diagnostic

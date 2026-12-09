@@ -4,7 +4,14 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from ecmean.libs.support import Supporter, check_file_exist, identify_grid, mask_coincident_cells, valid_coords
+from ecmean.libs.support import (
+    Supporter,
+    check_file_exist,
+    identify_grid,
+    mask_coincident_cells,
+    mask_invalid_cells,
+    valid_coords,
+)
 
 
 def _regular_field(lat):
@@ -160,7 +167,7 @@ def test_supporter_interp_staggered_grid(tmp_path):
 
 def test_supporter_interp_invalid_coords(tmp_path):
     """Weights are never built from invalid field coordinates (fill values): a field with the inifiles shape
-    falls back to the default weights, a field of another shape raises."""
+    falls back to the default weights, an atmospheric field of another shape raises."""
     gridfile = tmp_path / "grid.nc"
     lat = np.linspace(-89.5, 89.5, 180)
     lon = np.arange(0.5, 360.0, 1.0)
@@ -186,6 +193,51 @@ def test_supporter_interp_invalid_coords(tmp_path):
     )
     with pytest.raises(ValueError, match="invalid lon/lat"):
         support.get_interp(sic, "atm")
+
+
+def _curvilinear_field(name, fill=np.nan):
+    """A 2-degree curvilinear field whose first rows have 1e30 coordinates (CICE land cells) and fill as data."""
+    lon2d, lat2d = np.meshgrid(np.arange(1.0, 360, 2.0), np.arange(-79.0, 90, 2.0))
+    data = np.ones(lon2d.shape)
+    lon2d[:5], lat2d[:5], data[:5] = 1e30, 1e30, fill
+    return xr.DataArray(data, coords={"lon": (("j", "i"), lon2d), "lat": (("j", "i"), lat2d)}, dims=["j", "i"], name=name)
+
+
+def test_mask_invalid_cells():
+    """Cells with invalid coordinates are moved to a finite placeholder and masked; valid grids are untouched."""
+    grid = _curvilinear_field("siconc").to_dataset()
+    masked = mask_invalid_cells(grid)
+    assert int((~masked["mask"]).sum()) == 5 * grid.sizes["i"]
+    assert valid_coords(masked)
+    assert "mask" not in mask_invalid_cells(grid.isel(j=slice(5, None)))
+
+    # the masked placeholders are not counted as coincident cells, and stay masked
+    final = mask_coincident_cells(masked)
+    assert bool((final["mask"] == masked["mask"]).all())
+
+
+def test_supporter_interp_invalid_coords_masked():
+    """An ocean field of another shape with invalid coordinates and missing data on some cells (e.g. NorESM2
+    CICE siconc) gets new weights with those cells masked; with data on them (undeclared fill values, e.g.
+    CMCC-CM2-VHR4 siconc) or without valid cells it raises."""
+    lon, lat = np.arange(0.5, 360, 10.0), np.arange(-85, 90, 10.0)
+    targetgrid = xr.Dataset({"tas": (("lat", "lon"), np.zeros((len(lat), len(lon))))}, coords={"lon": lon, "lat": lat})
+    atmdict = {"maskfile": "", "gridfile": "", "areafile": ""}
+    ocedict = {"maskfile": "", "gridfile": "", "areafile": "tests/data/omip/domain_cfg.nc"}
+    support = Supporter({"atm": "oifs", "oce": "nemo"}, atmdict, ocedict, areas=False, remap=True, targetgrid=targetgrid)
+
+    sic = _curvilinear_field("siconc")
+    fix, remap = support.get_interp(sic, "oce")
+    assert fix is None and remap is not support.oceremap
+    final = remap(sic).values
+    assert np.isfinite(final).any()
+    assert np.allclose(final[np.isfinite(final)], 1.0)
+
+    # data on the invalid cells, or no valid cell at all: error
+    with pytest.raises(ValueError, match="invalid lon/lat"):
+        support.get_interp(_curvilinear_field("siconc", fill=1e30), "oce")
+    with pytest.raises(ValueError, match="invalid lon/lat"):
+        support.get_interp(sic.isel(j=slice(0, 5)), "oce")
 
 
 @pytest.mark.parametrize(

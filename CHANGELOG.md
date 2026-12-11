@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 Unreleased is the current development version, which is currently lying in `main` branch.
 
+Fixed
+- Removed the `pip` and `certifi` minimum versions from the runtime `dependencies` in `pyproject.toml`: ecmean imports neither, and the pip vulnerability concerns pip as a tool, not the package. They forced pip/certifi upgrades on every environment installing ecmean
+
 ## [v0.3.1]
 
 *IMPORTANT*:
